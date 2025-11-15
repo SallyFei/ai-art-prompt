@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora2 電影主題影片生成提示詞</title>
+    <style>
+        /* --- 基本樣式 --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        /* --- 頁面標題 --- */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1a2c4e;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* --- 卡片容器 (響應式網格) --- */
+        .prompt-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* --- 單張卡片樣式 --- */
+        .prompt-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .prompt-card h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.8rem;
+            margin-top: 0;
+        }
+
+        .prompt-content p {
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+
+        .prompt-content strong {
+            color: #34495e;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* --- 複製按鈕樣式 --- */
+        .copy-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: auto; /* 將按鈕推到底部 */
+            align-self: flex-start; /* 按鈕靠左 */
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 按鈕複製成功後的樣式 */
+        .copy-btn.copied {
+            background-color: #2ecc71;
+        }
+
+        /* --- 回到頂部按鈕 --- */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none; /* 預設隱藏 */
+            width: 50px;
+            height: 50px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            text-align: center;
+            line-height: 50px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s, background-color 0.3s;
+            z-index: 1000;
+        }
+
+        #back-to-top:hover {
+            opacity: 1;
+            background-color: #34495e;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Sora2 電影主題影片生成提示詞</h1>
+        <p>點擊卡片下方的按鈕，即可複製完整的電影風格提示詞。</p>
+    </header>
+
+    <main class="prompt-container">
+        <!-- Card 1: 京都 -->
+        <div class="prompt-card">
+            <h2>1｜京都古街散步</h2>
+            <div class="prompt-content" data-prompt="京都古街散步（和服 × 櫻花 × 生活氣息）
+
+角色穿著：女子粉白漸層和服、腰帶上別著小花飾、木屐輕輕敲地，手中白色和紙傘半開。
+
+場景元素：石板路、兩旁木造町家、門口掛紅燈籠、路邊稻草裝飾、抹茶店外的木牌輕晃。
+
+燈光：柔光日照、櫻花遮蔭下的碎光、偶爾反射自水溝的亮點。
+
+鏡頭：中景跟拍和服擺動，低角度仰拍櫻花如雨般飄落，手部特寫輕拂紙傘，背後跟拍，路面反射光拉出長線。
+
+互動角色：路旁婆婆遞上小點心、小孩追逐櫻花、街貓從門邊探頭。">
+                <p><strong>主題：</strong>和服 × 櫻花 × 生活氣息</p>
+                <p><strong>角色穿著：</strong>女子粉白漸層和服、腰帶上別著小花飾、木屐輕輕敲地，手中白色和紙傘半開。</p>
+                <p><strong>場景元素：</strong>石板路、兩旁木造町家、門口掛紅燈籠、路邊稻草裝飾、抹茶店外的木牌輕晃。</p>
+                <p><strong>燈光：</strong>柔光日照、櫻花遮蔭下的碎光、偶爾反射自水溝的亮點。</p>
+                <p><strong>鏡頭：</strong>中景跟拍和服擺動、低角度仰拍櫻花如雨般飄落、手部特寫輕拂紙傘、背後跟拍，路面反射光拉出長線。</p>
+                <p><strong>互動角色：</strong>路旁婆婆遞上小點心、小孩追逐櫻花、街貓從門邊探頭。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+        <!-- Card 2: 紐約 -->
+        <div class="prompt-card">
+            <h2>2｜紐約爵士酒吧</h2>
+            <div class="prompt-content" data-prompt="紐約爵士酒吧（舞台 × 觀眾 × 多層次光影）
+
+角色穿著：男主深酒紅西裝、絲質黑領結；女爵士歌手穿銀色亮片貼身禮服、戴長手套。
+
+場景元素：木質舞台、老式麥克風、紅色絨布幕、吧檯酒瓶折射琥珀光、天花板風扇慢轉。
+
+燈光：金色聚光打臉、藍紫背光勾邊、空氣中有淡淡煙霧形成光束。
+
+鏡頭：超特寫嘴唇貼近麥克風，慢推移到舞台全景，低角度拍鋼琴手手指跳動，背肩鏡頭拍觀眾微笑與點頭。
+
+互動角色：薩克斯手像在對主角「回應」，吧檯客人輕敲桌面打節奏，服務生端酒穿過畫面。">
+                <p><strong>主題：</strong>舞台 × 觀眾 × 多層次光影</p>
+                <p><strong>角色穿著：</strong>男主深酒紅西裝、絲質黑領結；女爵士歌手穿銀色亮片貼身禮服、戴長手套。</p>
+                <p><strong>場景元素：</strong>木質舞台、老式麥克風、紅色絨布幕、吧檯酒瓶折射琥珀光、天花板風扇慢轉。</p>
+                <p><strong>燈光：</strong>金色聚光打臉、藍紫背光勾邊、空氣中有淡淡煙霧形成光束。</p>
+                <p><strong>鏡頭：</strong>超特寫嘴唇貼近麥克風、慢推移到舞台全景、低角度拍鋼琴手手指跳動、背肩鏡頭拍觀眾微笑與點頭。</p>
+                <p><strong>互動角色：</strong>薩克斯手像在對主角「回應」，吧檯客人輕敲桌面打節奏，服務生端酒穿過畫面。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+        <!-- Card 3: 巴黎 -->
+        <div class="prompt-card">
+            <h2>3｜巴黎雨夜咖啡館</h2>
+            <div class="prompt-content" data-prompt="巴黎雨夜咖啡館（氛圍 × 浪漫 × 都市節奏）
+
+角色穿著：女子紅圍巾、羊毛大衣，男子深灰風衣、黑傘滴水。
+
+場景元素：濕亮鵝卵石街道、霓虹招牌倒影、雨滴打在窗邊形成流線、室內有木椅與小圓桌。
+
+燈光：街燈柔黃光、雨後光暈、咖啡館暖橘光灑滿窗邊水珠。
+
+鏡頭：玻璃外的半模糊視角，特寫咖啡蒸氣上升，中景捕捉兩人坐下的瞬間，推鏡跨過窗台，如潛入故事。
+
+互動角色：店員微笑端咖啡、路人快速撐傘跑過、外面有一名街頭藝人吹著手風琴。">
+                <p><strong>主題：</strong>氛圍 × 浪漫 × 都市節奏</p>
+                <p><strong>角色穿著：</strong>女子紅圍巾、羊毛大衣，男子深灰風衣、黑傘滴水。</p>
+                <p><strong>場景元素：</strong>濕亮鵝卵石街道、霓虹招牌倒影、雨滴打在窗邊形成流線、室內有木椅與小圓桌。</p>
+                <p><strong>燈光：</strong>街燈柔黃光、雨後光暈、咖啡館暖橘光灑滿窗邊水珠。</p>
+                <p><strong>鏡頭：</strong>玻璃外的半模糊視角、特寫咖啡蒸氣上升、中景捕捉兩人坐下的瞬間、推鏡跨過窗台，如潛入故事。</p>
+                <p><strong>互動角色：</strong>店員微笑端咖啡、路人快速撐傘跑過、外面有一名街頭藝人吹著手風琴。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+        <!-- Card 4: 冰島 -->
+        <div class="prompt-card">
+            <h2>4｜冰島極光旅程</h2>
+            <div class="prompt-content" data-prompt="冰島極光旅程（自然 × 人物 × 生態）
+
+角色穿著：厚黑色羽絨大衣、毛帽、脖子露出一點白色羽毛圍巾。
+
+場景元素：雪地微風、遠方山稜線、腳下踩雪發出細碎聲響。
+
+燈光：天空綠紫極光流動、雪面柔和反光、月光淡藍色補光。
+
+鏡頭：航拍下降到旅人背影，360 度繞拍極光，微距拍雪花落在手套上，低角度拍角色抬頭凝視光彩。
+
+互動角色：旅伴拿出相機拍照、遠處有馴鹿穿越雪地、冰湖反射極光如鏡子。">
+                <p><strong>主題：</strong>自然 × 人物 × 生態</p>
+                <p><strong>角色穿著：</strong>厚黑色羽絨大衣、毛帽、脖子露出一點白色羽毛圍巾。</p>
+                <p><strong>場景元素：</strong>雪地微風、遠方山稜線、腳下踩雪發出細碎聲響。</p>
+                <p><strong>燈光：</strong>天空綠紫極光流動、雪面柔和反光、月光淡藍色補光。</p>
+                <p><strong>鏡頭：</strong>航拍下降到旅人背影、360 度繞拍極光、微距拍雪花落在手套上、低角度拍角色抬頭凝視光彩。</p>
+                <p><strong>互動角色：</strong>旅伴拿出相機拍照、遠處有馴鹿穿越雪地、冰湖反射極光如鏡子。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+        
+        <!-- Card 5: 東京壽司 -->
+        <div class="prompt-card">
+            <h2>5｜東京壽司吧檯</h2>
+            <div class="prompt-content" data-prompt="東京壽司吧檯（手技 × 美食 × 都會節奏）
+
+角色穿著：主廚白色制服，頭巾略有些舊；客人穿簡約襯衫。
+
+場景元素：木質吧檯、陶瓷小盤、鮭魚切面發亮、蒸氣從湯碗冒出。
+
+燈光：頂燈暖黃、吧檯下方輕柔補光形成柔邊。
+
+鏡頭：手部切魚微距，粒子般的米飯在指尖成形，客人視角的壽司遞上瞬間，背景略散景呈現其他客人。
+
+互動角色：主廚點頭示意、旁邊客人輕聲讚嘆、服務生端上味噌湯。">
+                <p><strong>主題：</strong>手技 × 美食 × 都會節奏</p>
+                <p><strong>角色穿著：</strong>主廚白色制服，頭巾略有些舊；客人穿簡約襯衫。</p>
+                <p><strong>場景元素：</strong>木質吧檯、陶瓷小盤、鮭魚切面發亮、蒸氣從湯碗冒出。</p>
+                <p><strong>燈光：</strong>頂燈暖黃、吧檯下方輕柔補光形成柔邊。</p>
+                <p><strong>鏡頭：</strong>手部切魚微距、粒子般的米飯在指尖成形、客人視角的壽司遞上瞬間、背景略散景呈現其他客人。</p>
+                <p><strong>互動角色：</strong>主廚點頭示意、旁邊客人輕聲讚嘆、服務生端上味噌湯。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+        
+        <!-- Card 6: 威尼斯 -->
+        <div class="prompt-card">
+            <h2>6｜威尼斯黃昏運河</h2>
+            <div class="prompt-content" data-prompt="威尼斯黃昏運河（水面 × 城市 × 浪漫）
+
+角色穿著：女子碎花洋裝、海風吹動帽帶；船夫藍白條紋衣、黑褲。
+
+場景元素：教堂鐘聲遠來、兩側建築倒映在水面、海鷗飛過天際。
+
+燈光：橘金色夕陽、運河水反射跳動亮點、天空帶藍紫漸層。
+
+鏡頭：水面近拍、波紋閃光，空拍小船穿過狹窄河道，女主回頭的中景微笑，移動跟拍船身慢慢進入陰影。
+
+互動角色：船夫講故事、另一艘小船從旁滑過、橋上的遊客向鏡頭揮手。">
+                <p><strong>主題：</strong>水面 × 城市 × 浪漫</p>
+                <p><strong>角色穿著：</strong>女子碎花洋裝、海風吹動帽帶；船夫藍白條紋衣、黑褲。</p>
+                <p><strong>場景元素：</strong>教堂鐘聲遠來、兩側建築倒映在水面、海鷗飛過天際。</p>
+                <p><strong>燈光：</strong>橘金色夕陽、運河水反射跳動亮點、天空帶藍紫漸層。</p>
+                <p><strong>鏡頭：</strong>水面近拍、波紋閃光、空拍小船穿過狹窄河道、女主回頭的中景微笑、移動跟拍船身慢慢進入陰影。</p>
+                <p><strong>互動角色：</strong>船夫講故事、另一艘小船從旁滑過、橋上的遊客向鏡頭揮手。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+        
+        <!-- Card 7: 倫敦 -->
+        <div class="prompt-card">
+            <h2>7｜倫敦薄霧清晨</h2>
+            <div class="prompt-content" data-prompt="倫敦薄霧清晨（氣氛 × 城市節奏）
+
+角色穿著：羊毛大衣、格紋圍巾、皮革側背包。
+
+場景元素：霧中紅色巴士、濕氣讓街燈形成光圈、地面微反光。
+
+燈光：清晨灰藍色自然光、霧中柔光散射。
+
+鏡頭：遠距拍巴士穿出霧中，中景人物步行、呼出的白霧，手部特寫拿熱飲，俯拍街道鳥瞰。
+
+互動角色：路人遛狗、小鳥成群起飛、報童推車經過。">
+                <p><strong>主題：</strong>氣氛 × 城市節奏</p>
+                <p><strong>角色穿著：</strong>羊毛大衣、格紋圍巾、皮革側背包。</p>
+                <p><strong>場景元素：</strong>霧中紅色巴士、濕氣讓街燈形成光圈、地面微反光。</p>
+                <p><strong>燈光：</strong>清晨灰藍色自然光、霧中柔光散射。</p>
+                <p><strong>鏡頭：</strong>遠距拍巴士穿出霧中、中景人物步行、呼出的白霧、手部特寫拿熱飲、俯拍街道鳥瞰。</p>
+                <p><strong>互動角色：</strong>路人遛狗、小鳥成群起飛、報童推車經過。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+        <!-- Card 8: 台北夜市 -->
+        <div class="prompt-card">
+            <h2>8｜台北夜市</h2>
+            <div class="prompt-content" data-prompt="台北夜市（香氣 × 喧鬧 × 食物特寫）
+
+角色穿著：短袖、斜背小包、戴著簡單手環。
+
+場景元素：霓虹燈牌、烤魷魚油亮反光、地面濕亮、電扇吹動旗幟。
+
+燈光：攤位暖黃、周圍紅藍霓虹混光、油煙形成光暈。
+
+鏡頭：魷魚翻面的超特寫，攤販手勢快速翻炒，人群穿流的街拍感，頭上燈光反射形成散景。
+
+互動角色：攤販熱情招呼、小孩拿糖葫蘆、附近店家拎走垃圾。">
+                <p><strong>主題：</strong>香氣 × 喧鬧 × 食物特寫</p>
+                <p><strong>角色穿著：</strong>短袖、斜背小包、戴著簡單手環。</p>
+                <p><strong>場景元素：</strong>霓虹燈牌、烤魷魚油亮反光、地面濕亮、電扇吹動旗幟。</p>
+                <p><strong>燈光：</strong>攤位暖黃、周圍紅藍霓虹混光、油煙形成光暈。</p>
+                <p><strong>鏡頭：</strong>魷魚翻面的超特寫、攤販手勢快速翻炒、人群穿流的街拍感、頭上燈光反射形成散景。</p>
+                <p><strong>互動角色：</strong>攤販熱情招呼、小孩拿糖葫蘆、附近店家拎走垃圾。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+        <!-- Card 9: 聖誕市集 -->
+        <div class="prompt-card">
+            <h2>9｜瑞士聖誕市集</h2>
+            <div class="prompt-content" data-prompt="瑞士聖誕市集（雪 × 光 × 人群）
+
+角色穿著：厚毛大衣、毛帽、皮手套。
+
+場景元素：木屋攤販、雪花飄落、手工飾品掛滿燈飾、熱可可蒸氣升騰。
+
+燈光：白雪反光、暖橘燈串、店家內部的黃白光交疊。
+
+鏡頭：推鏡穿越市集中央，特寫手拿溫熱可可，慢速拍雪花落在外套上，轉場到廣角的整個市集全景。
+
+互動角色：攤販招呼試喝、小孩玩木製玩具、街頭歌手演唱聖誕歌。">
+                <p><strong>主題：</strong>雪 × 光 × 人群</p>
+                <p><strong>角色穿著：</strong>厚毛大衣、毛帽、皮手套。</p>
+                <p><strong>場景元素：</strong>木屋攤販、雪花飄落、手工飾品掛滿燈飾、熱可可蒸氣升騰。</p>
+                <p><strong>燈光：</strong>白雪反光、暖橘燈串、店家內部的黃白光交疊。</p>
+                <p><strong>鏡頭：</strong>推鏡穿越市集中央、特寫手拿溫熱可可、慢速拍雪花落在外套上、轉場到廣角的整個市集全景。</p>
+                <p><strong>互動角色：</strong>攤販招呼試喝、小孩玩木製玩具、街頭歌手演唱聖誕歌。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+        <!-- Card 10: 峇里島 -->
+        <div class="prompt-card">
+            <h2>10｜峇里島日出瑜珈</h2>
+            <div class="prompt-content" data-prompt="峇里島日出瑜珈（自然 × 身體線條 × 寧靜）
+
+角色穿著：全白瑜珈服、簡單髮髻。
+
+場景元素：海平面泛金、浪花輕拍岸邊、遠方小船慢滑。
+
+燈光：粉橘日出逆光輪廓、輕霧讓光線柔化。
+
+鏡頭：側光剪影呈現瑜珈動作線條，慢推鏡捕捉深呼吸瞬間，微距拍沙粒從指間落下，空拍呈現人物與海岸幾何構圖。
+
+互動角色：旁邊的同伴也在伸展、海鳥低飛掠過、風吹動瑜珈墊。">
+                <p><strong>主題：</strong>自然 × 身體線條 × 寧靜</p>
+                <p><strong>角色穿著：</strong>全白瑜珈服、簡單髮髻。</p>
+                <p><strong>場景元素：</strong>海平面泛金、浪花輕拍岸邊、遠方小船慢滑。</p>
+                <p><strong>燈光：</strong>粉橘日出逆光輪廓、輕霧讓光線柔化。</p>
+                <p><strong>鏡頭：</strong>側光剪影呈現瑜珈動作線條、慢推鏡捕捉深呼吸瞬間、微距拍沙粒從指間落下、空拍呈現人物與海岸幾何構圖。</p>
+                <p><strong>互動角色：</strong>旁邊的同伴也在伸展、海鳥低飛掠過、風吹動瑜珈墊。</p>
+            </div>
+            <button class="copy-btn">複製提示詞</button>
+        </div>
+
+    </main>
+    
+    <!-- 回到頂部按鈕 -->
+    <button id="back-to-top" title="回到頂部">↑</button>
+
+    <script>
+        // --- 處理複製按鈕功能 ---
+        const copyButtons = document.querySelectorAll('.copy-btn');
+
+        copyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 找到與按鈕相關的內容區塊
+                const contentDiv = button.previousElementSibling;
+                // 從 data-prompt 屬性獲取要複製的純文字
+                const textToCopy = contentDiv.getAttribute('data-prompt');
+
+                if (textToCopy) {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        // 複製成功後的視覺回饋
+                        const originalText = button.textContent;
+                        button.textContent = '✓ 已複製';
+                        button.classList.add('copied');
+
+                        // 2秒後恢復原狀
+                        setTimeout(() => {
+                            button.textContent = originalText;
+                            button.classList.remove('copied');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('無法複製文字: ', err);
+                        alert('複製失敗，請手動複製。');
+                    });
+                }
+            });
+        });
+
+        // --- 處理回到頂部按鈕功能 ---
+        const backToTopButton = document.getElementById('back-to-top');
+
+        // 監聽頁面滾動事件
+        window.onscroll = function() {
+            // 當滾動超過 300px 時顯示按鈕
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        };
+
+        // 監聽按鈕點擊事件
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // 平滑滾動效果
+            });
+        });
+    </script>
+
+</body>
+</html>
